@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gli Organi di Musica - Presentazione</title>
 <style>
-  /* ============ RESET & BASE ============ */
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
     --bg: #0f0e0c;
@@ -22,11 +21,9 @@
     background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
-    line-height: 1.6;
+    overflow-y: auto;
+    line-height: 1.7;
   }
-  ::selection { background: var(--gold); color: #000; }
-
-  /* ============ Sfondo decorativo ============ */
   body::before {
     content: "";
     position: fixed;
@@ -38,7 +35,7 @@
     z-index: 0;
   }
 
-  /* ============ HEADER ============ */
+  /* HEADER */
   header {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -46,19 +43,18 @@
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2.5rem;
-    background: rgba(15,14,12,.75);
+    background: rgba(15,14,12,.85);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(212,175,55,.2);
     z-index: 100;
     transition: all .4s ease;
   }
   .logo {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     letter-spacing: .15em;
     text-transform: uppercase;
     color: var(--gold);
     cursor: pointer;
-    transition: color .3s;
   }
   .logo:hover { color: var(--cream); }
   .logo::before { content: "♪ "; }
@@ -66,7 +62,7 @@
   nav a {
     color: var(--muted);
     text-decoration: none;
-    font-size: .95rem;
+    font-size: .9rem;
     letter-spacing: .08em;
     text-transform: uppercase;
     position: relative;
@@ -81,35 +77,30 @@
     background: var(--gold);
     transition: width .35s ease;
   }
-  nav a:hover, nav a.active { color: var(--gold); }
-  nav a:hover::after, nav a.active::after { width: 100%; }
+  nav a:hover { color: var(--gold); }
+  nav a:hover::after { width: 100%; }
 
-  /* ============ PAGINE ============ */
-  .page {
-    display: none;
-    min-height: 100vh;
-    padding: 8rem 4rem 4rem;
+  /* SEZIONI SCORREVOLI (non nascoste, una sotto l'altra) */
+  section {
     position: relative;
     z-index: 1;
-    animation: pageIn .7s cubic-bezier(.2,.8,.2,1);
+    padding: 7rem 3rem 3rem;
+    min-height: 100vh;
+    border-bottom: 1px solid rgba(212,175,55,.08);
   }
-  .page.active { display: block; }
-  @keyframes pageIn {
-    from { opacity: 0; transform: translateY(30px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  section:last-of-type { border-bottom: none; }
 
-  /* ============ HOME ============ */
-  .home-hero {
+  /* HOME */
+  #home {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 80vh;
     text-align: center;
+    min-height: 100vh;
   }
-  .home-hero h1 {
-    font-size: clamp(2.5rem, 7vw, 5.5rem);
+  #home h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
     font-weight: normal;
     letter-spacing: .05em;
     background: linear-gradient(120deg, var(--cream), var(--gold), var(--cream));
@@ -119,12 +110,10 @@
     animation: shimmer 6s linear infinite;
     background-size: 200% auto;
   }
-  @keyframes shimmer {
-    to { background-position: 200% center; }
-  }
-  .home-hero p {
+  @keyframes shimmer { to { background-position: 200% center; } }
+  #home p {
     margin-top: 1.5rem;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: var(--muted);
     max-width: 600px;
     animation: fadeUp 1.2s ease both;
@@ -154,10 +143,10 @@
     50%     { transform: translateY(10px); opacity: 1; }
   }
 
-  /* ============ INDICE (cards) ============ */
+  /* TITOLI SEZIONE */
   .section-title {
     text-align: center;
-    font-size: 2rem;
+    font-size: 2.2rem;
     color: var(--gold);
     letter-spacing: .1em;
     margin-bottom: .5rem;
@@ -168,11 +157,13 @@
     margin-bottom: 3rem;
     font-style: italic;
   }
+
+  /* CARD INDICE */
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2.5rem;
-    max-width: 1100px;
+    max-width: 1000px;
     margin: 0 auto;
   }
   .card {
@@ -181,10 +172,7 @@
     border-radius: 14px;
     overflow: hidden;
     cursor: pointer;
-    position: relative;
-    transition: transform .5s cubic-bezier(.2,.8,.2,1),
-                box-shadow .5s,
-                border-color .5s;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .5s;
   }
   .card:hover {
     transform: translateY(-10px) scale(1.02);
@@ -212,12 +200,7 @@
     margin-bottom: .4rem;
     letter-spacing: .05em;
   }
-  .card-body p {
-    color: var(--muted);
-    font-size: .95rem;
-    transition: color .3s;
-  }
-  .card:hover .card-body p { color: var(--text); }
+  .card-body p { color: var(--muted); font-size: .95rem; }
   .card-cta {
     display: inline-block;
     margin-top: 1rem;
@@ -227,34 +210,10 @@
     text-transform: uppercase;
   }
 
-  /* ============ DETTAGLIO ORGANO ============ */
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    color: var(--gold);
-    background: none;
-    border: 1px solid rgba(212,175,55,.4);
-    padding: .6rem 1.2rem;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: .9rem;
-    letter-spacing: .1em;
-    margin-bottom: 2rem;
-    transition: all .3s;
-  }
-  .back-btn:hover {
-    background: var(--gold);
-    color: #000;
-    transform: translateX(-5px);
-  }
-  .detail-header {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
+  /* DETTAGLIO */
+  .detail-header { text-align: center; margin-bottom: 2.5rem; }
   .detail-header h2 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2rem, 5vw, 3.2rem);
     color: var(--gold);
     letter-spacing: .05em;
     animation: fadeUp .8s ease both;
@@ -268,10 +227,10 @@
 
   .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1.5rem;
-    max-width: 1000px;
-    margin: 0 auto 3rem;
+    max-width: 950px;
+    margin: 0 auto 2.5rem;
   }
   .gallery figure {
     border-radius: 12px;
@@ -282,7 +241,7 @@
   }
   .gallery img {
     width: 100%;
-    height: 220px;
+    height: 200px;
     object-fit: cover;
     display: block;
     transition: transform .8s ease;
@@ -291,9 +250,9 @@
   .gallery figcaption {
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    padding: .8rem;
+    padding: .7rem;
     background: linear-gradient(to top, rgba(0,0,0,.85), transparent);
-    font-size: .85rem;
+    font-size: .8rem;
     color: var(--cream);
   }
 
@@ -302,14 +261,13 @@
     margin: 0 auto;
   }
   .detail-text p {
-    margin-bottom: 1.3rem;
-    color: var(--text);
+    margin-bottom: 1.2rem;
     font-size: 1.05rem;
     animation: fadeUp .8s ease both;
   }
-  .detail-text .info-grid {
+  .info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 1.2rem;
     margin: 2rem 0;
   }
@@ -321,170 +279,154 @@
     animation: fadeUp .8s ease both;
   }
   .info-box .label {
-    font-size: .75rem;
+    font-size: .72rem;
     letter-spacing: .15em;
     text-transform: uppercase;
     color: var(--gold-soft);
   }
   .info-box .value {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--cream);
     margin-top: .3rem;
   }
 
-  /* ============ FOOTER ============ */
   footer {
     text-align: center;
     padding: 2rem;
     color: var(--muted);
     font-size: .85rem;
     border-top: 1px solid rgba(212,175,55,.15);
-    margin-top: 4rem;
+    position: relative;
+    z-index: 1;
   }
 
-  /* ============ RESPONSIVE ============ */
   @media (max-width: 720px) {
     header { padding: .8rem 1.2rem; }
     nav ul { gap: 1rem; }
-    nav a { font-size: .75rem; }
-    .page { padding: 6.5rem 1.5rem 2rem; }
-    .logo { font-size: 1rem; }
+    nav a { font-size: .72rem; }
+    section { padding: 6rem 1.5rem 2rem; }
+    .logo { font-size: .95rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
 <header>
-  <div class="logo" onclick="showPage('home')">Organi di Musica</div>
+  <div class="logo" onclick="scrollToId('home')">Gli Organi di Musica</div>
   <nav>
     <ul>
-      <li><a class="nav-link active" data-target="home" onclick="showPage('home')">Home</a></li>
-      <li><a class="nav-link" data-target="indice" onclick="showPage('indice')">Indice</a></li>
+      <li><a onclick="scrollToId('home')">Home</a></li>
+      <li><a onclick="scrollToId('indice')">Indice</a></li>
     </ul>
   </nav>
 </header>
 
-<!-- ============ HOME ============ -->
-<section id="home" class="page active">
-  <div class="home-hero">
-    <h1>Gli Organi di Musica</h1>
-    <div class="divider"></div>
-    <p>Un viaggio tra i due strumenti più maestosi della tradizione musicale: l'organo a canne e l'organo Hammond.</p>
-    <div class="scroll-hint">↓ Scorri per esplorare ↓</div>
-  </div>
+<!-- HOME -->
+<section id="home">
+  <h1>Gli Organi di Musica</h1>
+  <div class="divider"></div>
+  <p>Alla scoperta dei due strumenti più affascinanti della musica:<br>l'<strong>organo a canne</strong> e l'<strong>organo Hammond</strong>.</p>
+  <div class="scroll-hint">↓ Scorri per iniziare ↓</div>
 </section>
 
-<!-- ============ INDICE ============ -->
-<section id="indice" class="page">
+<!-- INDICE -->
+<section id="indice">
   <h2 class="section-title">Indice</h2>
-  <p class="section-sub">Clicca su un organo per scoprirne la storia e le immagini</p>
-
+  <p class="section-sub">Clicca su un organo per scoprirne la storia</p>
   <div class="cards">
-    <!-- CARD 1: ORGANO A CANNE -->
-    <div class="card" onclick="showPage('organo-canne')">
+    <div class="card" onclick="scrollToId('organo-canne')">
       <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80');"></div>
       <div class="card-body">
         <h3>Organo a Canne</h3>
-        <p>Lo strumento "Re degli strumenti": maestoso, millenario, simbolo di cattedrali e grandi composizioni.</p>
-        <span class="card-cta">Scopri →</span>
+        <p>Lo strumento più antico e maestoso: quello che suona nelle chiese e nelle cattedrali.</p>
+        <span class="card-cta">Vai alla pagina →</span>
       </div>
     </div>
-
-    <!-- CARD 2: ORGANO HAMMOND -->
-    <div class="card" onclick="showPage('organo-hammond')">
+    <div class="card" onclick="scrollToId('organo-hammond')">
       <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80');"></div>
       <div class="card-body">
         <h3>Organo Hammond</h3>
-        <p>Lo strumento elettromeccanico che ha rivoluzionato jazz, rock e soul nel XX secolo.</p>
-        <span class="card-cta">Scopri →</span>
+        <p>Lo strumento elettrico del Novecento: protagonista di jazz, rock e soul.</p>
+        <span class="card-cta">Vai alla pagina →</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ DETTAGLIO: ORGANO A CANNE ============ -->
-<section id="organo-canne" class="page">
-  <button class="back-btn" onclick="showPage('indice')">← Torna all'indice</button>
-
+<!-- DETTAGLIO: ORGANO A CANNE -->
+<section id="organo-canne">
   <div class="detail-header">
     <h2>Organo a Canne</h2>
-    <p class="subtitle">Il "Re degli Strumenti" – patrimonio millenario</p>
+    <p class="subtitle">Il "Re degli Strumenti"</p>
   </div>
 
   <div class="gallery">
     <figure style="animation-delay:.1s">
       <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80" alt="Organo a canne in chiesa">
-      <figcaption>Grande organo in una cattedrale</figcaption>
+      <figcaption>Grande organo in una chiesa</figcaption>
     </figure>
     <figure style="animation-delay:.25s">
-      <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80" alt="Dettaglio canne d'organo">
-      <figcaption>Dettaglio delle canne metalliche</figcaption>
+      <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80" alt="Canne dell'organo">
+      <figcaption>Le canne: il cuore dello strumento</figcaption>
     </figure>
     <figure style="animation-delay:.4s">
-      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Console d'organo">
-      <figcaption>La console: tastiere e registri</figcaption>
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Console dell'organo">
+      <figcaption>La console con le tastiere</figcaption>
     </figure>
   </div>
 
   <div class="detail-text">
-    <p>L'<strong>organo a canne</strong> è considerato il più antico e complesso strumento musicale a tastiera ancora in uso. La sua origine risale al III secolo a.C. con l'organo idraulico di Ctesibio ad Alessandria, ma è nel Medioevo europeo che si diffonde nelle chiese e nelle cattedrali.</p>
-
-    <p>Funziona attraverso un sistema di <strong>canne metalliche o di legno</strong>, in cui l'aria (azionata da un mantice o da un compressore) viene fatta vibrare per produrre il suono. Il musicista controlla tutto da una <strong>console</strong> dotata di più tastiere (manuali), una pedaliera e decine o centinaia di registri.</p>
-
-    <p>Grazie alla sua straordinaria versatilità timbrica e alla sua potenza, l'organo a canne ha dominato la musica sacra e classica per secoli, con compositori come Bach, Buxtehude e Frescobaldi.</p>
+    <p>L'<strong>organo a canne</strong> è uno degli strumenti musicali più antichi che esistano. Le sue prime forme risalgono a più di 2000 anni fa, ma è nel Medioevo che comincia a essere usato nelle chiese.</p>
+    <p>Come funziona? L'aria viene spinta da un mantice (oggi spesso un motore elettrico) dentro tante <strong>canne</strong> di metallo o di legno, di dimensioni diverse. Più la canna è lunga, più il suono è grave; più è corta, più il suono è acuto. Il musicista suona da una <strong>console</strong> con tastiere, pedaliera e tanti <strong>registri</strong>, cioè "interruttori" che scelgono quali canne far suonare.</p>
+    <p>Grazie alla sua potenza e alla varietà di suoni, l'organo a canne è da sempre lo strumento delle grandi occasioni: nelle chiese, nelle cattedrali, durante le cerimonie. Il compositore più famoso per l'organo è <strong>Johann Sebastian Bach</strong>.</p>
 
     <div class="info-grid">
       <div class="info-box" style="animation-delay:.1s">
         <div class="label">Origini</div>
-        <div class="value">III secolo a.C.</div>
+        <div class="value">Antichità (III sec. a.C.)</div>
       </div>
       <div class="info-box" style="animation-delay:.2s">
-        <div class="label">Produzione sonora</div>
+        <div class="label">Come suona</div>
         <div class="value">Aria nelle canne</div>
       </div>
       <div class="info-box" style="animation-delay:.3s">
-        <div class="label">Compositori celebri</div>
-        <div class="value">J.S. Bach</div>
+        <div class="label">Compositore famoso</div>
+        <div class="value">J. S. Bach</div>
       </div>
       <div class="info-box" style="animation-delay:.4s">
-        <div class="label">Uso tipico</div>
-        <div class="value">Musica sacra</div>
+        <div class="label">Dove si usa</div>
+        <div class="value">Chiese e concerti</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ DETTAGLIO: ORGANO HAMMOND ============ -->
-<section id="organo-hammond" class="page">
-  <button class="back-btn" onclick="showPage('indice')">← Torna all'indice</button>
-
+<!-- DETTAGLIO: ORGANO HAMMOND -->
+<section id="organo-hammond">
   <div class="detail-header">
     <h2>Organo Hammond</h2>
-    <p class="subtitle">L'anima elettrica del jazz, rock e soul</p>
+    <p class="subtitle">L'organo elettrico del Novecento</p>
   </div>
 
   <div class="gallery">
     <figure style="animation-delay:.1s">
       <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80" alt="Organo Hammond">
-      <figcaption>Console Hammond con i suoi caratteristici drawbar</figcaption>
+      <figcaption>Un organo Hammond con i suoi cursori</figcaption>
     </figure>
     <figure style="animation-delay:.25s">
-      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Tastiera vintage">
-      <figcaption>Dettaglio della tastiera</figcaption>
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Tastiera">
+      <figcaption>La tastiera dello strumento</figcaption>
     </figure>
     <figure style="animation-delay:.4s">
-      <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" alt="Musicista su tastiera">
-      <figcaption>Utilizzo live in concerto</figcaption>
+      <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" alt="Musicista">
+      <figcaption>Suonato dal vivo in concerto</figcaption>
     </figure>
   </div>
 
   <div class="detail-text">
-    <p>L'<strong>organo Hammond</strong> fu inventato da Laurens Hammond nel 1934. A differenza dell'organo a canne, genera il suono per via <strong>elettromeccanica</strong>: una serie di ruote fonografiche (tonewheels) in rotazione produce segnali elettrici che, amplificati, diventano suono.</p>
-
-    <p>Il suo carattere inconfondibile deriva dai <strong>drawbar</strong>, cursori che permettono di dosare gli armonici in tempo reale, e dal celebre effetto <strong>Leslie</strong> (cassa rotante) che dà al suono il tipico vibrato avvolgente.</p>
-
-    <p>Divenne lo strumento simbolo del jazz (Jimmy Smith), del rock (Jon Lord dei Deep Purple, Keith Emerson) e del soul/gospel. Ancora oggi è considerato uno strumento iconico, apprezzato da musicisti e produttori.</p>
+    <p>L'<strong>organo Hammond</strong> è uno strumento più recente: è stato inventato nel <strong>1934</strong> da un ingegnere americano di nome Laurens Hammond. Non usa le canne, ma un sistema <strong>elettrico</strong>.</p>
+    <p>Il suono nasce da tante piccole ruote metalliche che girano e producono impulsi elettrici. Questi impulsi vengono trasformati in suono da un amplificatore. Il musicista regola il timbro usando i <strong>drawbar</strong>, delle specie di cursori che aggiungono o tolgono "armonici", cioè sfumature del suono.</p>
+    <p>L'organo Hammond è famoso per il suo suono caldo e avvolgente, spesso accompagnato dall'effetto <strong>Leslie</strong>: una cassa che gira e fa vibrare il suono. È diventato il simbolo del <strong>jazz</strong>, del <strong>rock</strong> (come nei Deep Purple) e della musica <strong>gospel e soul</strong>.</p>
 
     <div class="info-grid">
       <div class="info-box" style="animation-delay:.1s">
@@ -492,15 +434,15 @@
         <div class="value">1934 – L. Hammond</div>
       </div>
       <div class="info-box" style="animation-delay:.2s">
-        <div class="label">Produzione sonora</div>
-        <div class="value">Ruote fonografiche</div>
+        <div class="label">Come suona</div>
+        <div class="value">Elettrico (ruote)</div>
       </div>
       <div class="info-box" style="animation-delay:.3s">
-        <div class="label">Effetto iconico</div>
-        <div class="value">Leslie rotante</div>
+        <div class="label">Effetto tipico</div>
+        <div class="value">Cassa Leslie</div>
       </div>
       <div class="info-box" style="animation-delay:.4s">
-        <div class="label">Generi</div>
+        <div class="label">Generi musicali</div>
         <div class="value">Jazz · Rock · Soul</div>
       </div>
     </div>
@@ -508,53 +450,24 @@
 </section>
 
 <footer>
-  Presentazione sugli Organi di Musica · Realizzata in HTML/CSS/JS
+  Presentazione sugli Organi di Musica · Scuola Media
 </footer>
 
 <script>
-  // ============ Navigazione tra pagine con transizione ============
-  function showPage(id) {
-    const pages = document.querySelectorAll('.page');
-    pages.forEach(p => p.classList.remove('active'));
-
-    const target = document.getElementById(id);
-    if (target) {
-      // forza il reflow per far ripartire l'animazione
-      void target.offsetWidth;
-      target.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // aggiorna stato nav
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.classList.toggle('active', link.dataset.target === id);
-    });
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ============ Effetto header al scroll ============
   window.addEventListener('scroll', () => {
     const header = document.querySelector('header');
     if (window.scrollY > 40) {
       header.style.background = 'rgba(15,14,12,.95)';
       header.style.padding = '.7rem 2.5rem';
     } else {
-      header.style.background = 'rgba(15,14,12,.75)';
+      header.style.background = 'rgba(15,14,12,.85)';
       header.style.padding = '1rem 2.5rem';
     }
-  });
-
-  // ============ Animazione immagini in scroll (per gallery) ============
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.gallery figure, .info-box').forEach(el => {
-    observer.observe(el);
   });
 </script>
 </body>
